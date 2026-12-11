@@ -214,7 +214,6 @@ export default function SaiArvindPortfolio() {
       {/* ===== HEADER ===== */}
       <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
         <button className={styles.brand} onClick={() => scrollToSection("OVERVIEW")} aria-label="Back to top">
-          <span className={styles.brandDot} />
           <span className={styles.brandName}>sai_arvind_vs</span>
           <span className={styles.brandExt}>.java</span>
         </button>
@@ -238,6 +237,14 @@ export default function SaiArvindPortfolio() {
           ))}
         </nav>
 
+        <a
+          className={styles.resumeBtn}
+          href="/Sai_Arvind_Portfolio_CV.pdf"
+          download="Sai Arvind VS - Resume.pdf"
+        >
+          resume<span className={styles.resumeArrow}>&#8595;</span>
+        </a>
+
         <button className={styles.contactBtn} onClick={() => scrollToSection("CONTACT")}>
           hire()<span className={styles.blinkInline}>_</span>
         </button>
@@ -258,7 +265,6 @@ export default function SaiArvindPortfolio() {
                 <i /><i /><i />
               </span>
               <span className={styles.termTitle}>SaiArvind.java · jshell · 96×32</span>
-              <span className={styles.termStatus}>● live</span>
             </div>
             <div className={styles.termBody}>
               <div className={styles.termLine}>
@@ -745,7 +751,7 @@ export default function SaiArvindPortfolio() {
               <h3 className={styles.resumeTitle}>Download Resume</h3>
               <p className={styles.resumeDesc}>A one-page overview of experience, skills, and education.</p>
             </div>
-            <a href="/Sai Arvind General Resume.pdf" download className={styles.btnPrimary}>
+            <a href="/Sai_Arvind_Portfolio_CV.pdf" download="Sai Arvind VS - Resume.pdf" className={styles.btnPrimary}>
               <span className={styles.btnArrow}>&gt;</span> downloadCV()
             </a>
           </div>
@@ -787,6 +793,13 @@ export default function SaiArvindPortfolio() {
               <span className={styles.btnArrow}>&gt;</span> sendMessage()
             </button>
           </form>
+
+          <p className={styles.contactDirect}>
+            <span className={styles.contactDirectLabel}>// contact</span>
+            <a href="mailto:vssaiarvind@gmail.com" className={styles.contactDirectLink}>
+              vssaiarvind@gmail.com
+            </a>
+          </p>
         </motion.section>
 
         <footer className={styles.footer}>

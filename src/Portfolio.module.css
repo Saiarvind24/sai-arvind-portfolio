@@ -183,14 +183,6 @@ img, video { max-width: 100%; height: auto; display: block; }
   color: var(--text);
   flex-shrink: 0;
 }
-.brandDot {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: var(--glow);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.45;} }
 .brandName { color: var(--text); letter-spacing: -0.3px; }
 .brandExt { color: var(--amber); }
 
@@ -227,6 +219,32 @@ img, video { max-width: 100%; height: auto; display: block; }
 .contactBtn:hover { transform: translateY(-1px); box-shadow: var(--glow); }
 .blinkInline { animation: blinkCursor 1.05s steps(1) infinite; }
 @keyframes blinkCursor { 50% { opacity: 0; } }
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.resumeBtn:hover {
+  color: var(--text);
+  border-color: var(--amber);
+  transform: translateY(-1px);
+  box-shadow: var(--glow);
+}
+.resumeArrow { font-size: 12px; opacity: 0.85; }
 
 .hamburger {
   display: none;
@@ -355,13 +373,6 @@ img, video { max-width: 100%; height: auto; display: block; }
   color: var(--dim);
   margin-left: 4px;
 }
-.termStatus {
-  flex-shrink: 0;
-  font-size: 11px;
-  color: var(--green);
-  letter-spacing: 0.5px;
-}
-
 /* ================= HERO ================= */
 .hero {
   display: grid;
@@ -905,6 +916,30 @@ img, video { max-width: 100%; height: auto; display: block; }
 }
 .contactForm .btnPrimary { align-self: flex-start; border: none; }
 
+.contactDirect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 640px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.contactDirectLabel { color: var(--green); letter-spacing: 0.3px; }
+.contactDirectLink {
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 180, 84, 0.35);
+  transition: border-color 0.2s ease, text-shadow 0.2s ease;
+}
+.contactDirectLink:hover {
+  border-bottom-color: var(--amber);
+  text-shadow: var(--glow);
+}
+
 /* ================= FOOTER ================= */
 .footer {
   display: flex;
@@ -998,8 +1033,9 @@ img, video { max-width: 100%; height: auto; display: block; }
 }
 
 @media (max-width: 1024px) {
-  .hamburger { display: block; margin-left: auto; order: 3; }
+  .hamburger { display: block; order: 3; }
   .contactBtn { display: none; }
+  .resumeBtn { order: 2; padding: 7px 12px; font-size: 12px; }
   .nav {
     position: fixed;
     top: 66px;
