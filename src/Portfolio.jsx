@@ -188,6 +188,14 @@ export default function SaiArvindPortfolio() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.bgFx} aria-hidden="true">
+        <div className={styles.bgGrid} />
+        <i className={styles.sq} />
+        <i className={styles.sq} />
+        <i className={styles.sq} />
+        <i className={styles.sq} />
+        <i className={styles.sq} />
+      </div>
       <div className={styles.scanlines} aria-hidden="true" />
 
       {/* ===== LIGHTBOX ===== */}

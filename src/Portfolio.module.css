@@ -61,19 +61,62 @@ img, video { max-width: 100%; height: auto; display: block; }
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* fine technical grid + phosphor glow + vignette */
+/* phosphor glow (static) */
 .page::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  background:
+    radial-gradient(1000px 520px at 80% -8%, rgba(255, 180, 84, 0.08), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(255, 180, 84, 0.05), transparent 55%);
+}
+
+/* ===== LIVING BACKGROUND (GPU transform-only) ===== */
+.bgFx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: -60px;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    radial-gradient(1000px 520px at 80% -8%, rgba(255, 180, 84, 0.07), transparent 60%),
-    radial-gradient(900px 600px at 10% 110%, rgba(255, 180, 84, 0.04), transparent 55%);
-  background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    linear-gradient(rgba(255, 255, 255, 0.0325) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.0325) 1px, transparent 1px);
+  background-size: 46px 46px;
+  animation: gridDrift 21.7s linear infinite;
+  will-change: transform;
+}
+@keyframes gridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(46px, 46px, 0); }
+}
+
+.sq {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(255, 180, 84, 0.16);
+  background: rgba(255, 180, 84, 0.02);
+  border-radius: 7px;
+  will-change: transform;
+}
+.sq:nth-child(2) { width: 130px; height: 130px; left: 7%;  top: 16%; animation: sqFloatA 14.2s ease-in-out infinite; }
+.sq:nth-child(3) { width: 74px;  height: 74px;  left: 84%; top: 26%; animation: sqFloatB 17.5s ease-in-out infinite; }
+.sq:nth-child(4) { width: 180px; height: 180px; left: 72%; top: 66%; animation: sqFloatA 20s ease-in-out infinite reverse; }
+.sq:nth-child(5) { width: 56px;  height: 56px;  left: 16%; top: 72%; animation: sqFloatB 15.8s ease-in-out infinite; }
+.sq:nth-child(6) { width: 100px; height: 100px; left: 46%; top: 44%; animation: sqFloatA 23.3s ease-in-out infinite; }
+@keyframes sqFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -28px, 0) rotate(9deg); }
+}
+@keyframes sqFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(16px, -20px, 0) rotate(-7deg); }
 }
 
 /* subtle scanlines overlay */
@@ -203,7 +246,7 @@ img, video { max-width: 100%; height: auto; display: block; }
   z-index: 1;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 48px) 40px;
+  padding: 0 clamp(16px, 4vw, 48px) 64px;
 }
 
 .divider {
@@ -292,7 +335,7 @@ img, video { max-width: 100%; height: auto; display: block; }
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
 }
-.termDots { display: flex; gap: 7px; }
+.termDots { display: flex; gap: 7px; flex-shrink: 0; }
 .termDots i {
   width: 11px; height: 11px;
   border-radius: 50%;
@@ -303,11 +346,17 @@ img, video { max-width: 100%; height: auto; display: block; }
 .termDots i:nth-child(2) { background: var(--yellow); }
 .termDots i:nth-child(3) { background: var(--green); }
 .termTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 12px;
   color: var(--dim);
-  margin: 0 auto 0 4px;
+  margin-left: 4px;
 }
 .termStatus {
+  flex-shrink: 0;
   font-size: 11px;
   color: var(--green);
   letter-spacing: 0.5px;
@@ -416,6 +465,12 @@ img, video { max-width: 100%; height: auto; display: block; }
   box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
   position: sticky;
   top: 110px;
+  animation: hangFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hangFloat {
+  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+  50%      { transform: translateY(-12px) rotate(0.5deg); }
 }
 .portrait { position: relative; aspect-ratio: 4 / 5; background: var(--bg-2); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.02) saturate(0.96); }
@@ -932,7 +987,7 @@ img, video { max-width: 100%; height: auto; display: block; }
     padding-top: 110px;
     gap: 20px;
   }
-  .portraitWindow { position: static; max-width: 420px; }
+  .portraitWindow { position: static; max-width: 440px; width: 100%; margin: 0 auto; }
   .projectSplit { grid-template-columns: 1fr; gap: 24px; }
   .cardGrid3 { grid-template-columns: repeat(2, 1fr); }
   .certGrid { grid-template-columns: repeat(2, 1fr); }
@@ -942,7 +997,7 @@ img, video { max-width: 100%; height: auto; display: block; }
   .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .hamburger { display: block; margin-left: auto; order: 3; }
   .contactBtn { display: none; }
   .nav {
@@ -965,14 +1020,19 @@ img, video { max-width: 100%; height: auto; display: block; }
   }
   .navOpen { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .navItem { text-align: left; padding: 11px 13px; font-size: 14px; }
+}
 
+@media (max-width: 760px) {
   .orglideHead { flex-direction: column; }
   .orglideMeta { align-items: flex-start; text-align: left; }
   .eduGrid, .achievementGrid { grid-template-columns: 1fr; }
   .eduCard { flex-direction: column; }
   .formRow { grid-template-columns: 1fr; }
   .resumeCard { flex-direction: column; align-items: flex-start; }
+  .statusBar { gap: 12px; font-size: 11px; padding-left: 16px; padding-right: 16px; }
   .statusItemDim:nth-child(3) { display: none; }
+  .sq:nth-child(4) { width: 120px; height: 120px; }
+  .sq:nth-child(2) { width: 90px; height: 90px; }
 }
 
 @media (max-width: 480px) {
@@ -980,4 +1040,11 @@ img, video { max-width: 100%; height: auto; display: block; }
   .skillGrid { grid-template-columns: repeat(3, 1fr); }
   .projectHead { flex-direction: column; }
   .heroRole { font-size: 12px; }
+  .header { gap: 12px; padding-left: 16px; padding-right: 16px; }
+  .termBody { padding: 20px 16px; }
+  .main { padding-left: 16px; padding-right: 16px; }
+  .resumeCard { padding: 22px 20px; }
+  .factValue { font-size: 14.5px; }
+  .statusBar { gap: 10px; }
+  .statusItemDim:nth-child(2) { display: none; }
 }
