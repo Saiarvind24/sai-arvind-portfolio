@@ -1,12 +1,35 @@
 body {
   margin: 0;
+  background: #0b0c0e;
+  color: #e7e4da;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
     'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+code,
+.mono {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Blinking terminal cursor used by TypeLine / prompts */
+.blink-cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  background: currentColor;
+  margin-left: 2px;
+  transform: translateY(0.12em);
+  animation: blinkCursor 1.05s steps(1) infinite;
+}
+.blink-cursor[data-done="true"] {
+  animation: blinkCursor 1.05s steps(1) infinite;
+}
+@keyframes blinkCursor {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-cursor { animation: none; }
 }
